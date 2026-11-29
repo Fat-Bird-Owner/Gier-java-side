@@ -9,6 +9,7 @@ import GierJava.content.GierItems;
 import GierJava.world.consumers.*;
 import GierJava.world.meta.*;
 import GierJava.graphics.GierPal;
+import mindustry.entities.bullet.*;
 
 import mindustry.content.Fx;
 import mindustry.gen.Sounds;
@@ -565,8 +566,34 @@ public class GierBlocks {
 
             range = 200f;
             damage = 40f;
-            reload = 60f;
+            reload = 20f;
             lightningColor = Color.valueOf("ffaa5f");
+        }};
+
+
+        siphon = new BoostPowerTurret("siphon"){{
+            
+            requirements(Category.turret, with(GierItems.lead, 2500, GierItems.copper, 2373725));
+            size = 4;
+
+            reload = 120f;
+            boostItem = GierItems.thorium;
+            
+            range = 8f * 60f;
+            consumePower(5f);
+            shootType = new DepletorBulletType(8f, 140f){{
+                lifetime = 60f;
+                armorMultiplier = -25f;
+                
+                width *= 1.5f;
+                height *= 1.5f;
+
+                damage = 15f;
+                splashDamage = 50f;
+                splashDamageRadius = 8f;
+
+            }};
+                
         }};
         
         // Distribution
@@ -711,28 +738,6 @@ public class GierBlocks {
             pumpAmount = 0.0625f;
 
             consumePower(0.33334f);
-        }};
-
-        siphon = new BoostPowerTurret("siphon"){{
-            requirements(Category.turret, with(GierItems.lead, 2500, GierItems.copper, 2373725));
-            size = 4;
-
-            reload = 120f;
-            boostItem = GierItems.thorium;
-            
-            range = 8f * 60f * tilesize;
-            consumePower(5f);
-            shootType = new BasicBulletType(8f, 140f){{
-                lifetime = 60f;
-                armorMultiplier = -25f;
-                
-                width *= 1.5f;
-                height *= 1.5f;
-
-                splashDamage = 25f;
-                splashDamageRadius = tilesize * 5f;
-            }};
-                
         }};
         
         // Production
