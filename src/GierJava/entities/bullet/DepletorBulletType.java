@@ -3,7 +3,7 @@ package GierJava.entities.bullet;
 import mindustry.entities.bullet.*;
 import mindustry.gen.*;
 
-public class DepletorBulletType extends BulletType{
+public class DepletorBulletType extends BasicBulletType{
 
     public float maxHealth = -1f;
     public boolean ignoreArmor = true;
