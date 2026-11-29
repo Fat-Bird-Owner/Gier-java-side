@@ -1502,7 +1502,7 @@ public class GierBlocks {
         );
 
         consumeItems(ItemStack.with(GierItems.graphite, 10));
-        consumeLiquid(Liquids.water, 10f/60f);
+        consumeLiquid(Liquids.water, 0f);
 
         drawer = new DrawMulti(
             new DrawRegion("-bottom"),
