@@ -9,7 +9,7 @@ import GierJava.content.GierItems;
 import GierJava.world.consumers.*;
 import GierJava.world.meta.*;
 import GierJava.graphics.GierPal;
-import mindustry.entities.bullet.*;
+import GierJava.entities.bullet.*;
 
 import mindustry.content.Fx;
 import mindustry.gen.Sounds;
