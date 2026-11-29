@@ -120,6 +120,8 @@ public class GierBlocks {
 
     // Defense
     copperFort,
+    alloyBarracade,
+    insulatedWall,
     fusionDome,
     scrapMound,
 
@@ -1298,6 +1300,21 @@ public class GierBlocks {
             health = 400;
         }};
 
+        alloyBarracade = new Wall("alloy-barracade"){{
+            requirements(Category.defense, with(GierItems.scrap, 24, GierItems.copper, 24));
+            size = 2;
+            health = 1200;
+            armor = 3f;
+        }};
+
+        insulatedWall = new Wall("insulated-wall"){{
+            requirements(Category.defense, with(GierItems.silicon, 24, GierItems.scrap, 24));
+            size = 2;
+            health = 3600;
+            insulated = true;
+            armor = 3f;
+        }};
+            
         fusionDome = new IntegrityShield("fusion-dome"){{
            requirements(Category.defense, with(
                 GierItems.lead, 750,
