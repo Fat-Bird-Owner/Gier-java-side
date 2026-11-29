@@ -71,8 +71,9 @@ public class GierTechTree {
 
             node(hydroDrill, () -> {
                 node(precipiceGrinder, () -> {});
-                node(tonCrusher, () -> {});
-                node(heavyExcavator, () -> {});
+                node(tonCrusher, () -> {
+                    node(heavyExcavator, () -> {});
+                });
 
                 node(mechanicalSiphon, () -> {
                     node(electricSiphon, () -> {});
@@ -134,7 +135,10 @@ public class GierTechTree {
                     node(kilton, () -> {});
                 });
                 node(copperFort, () -> {
-                    node(scrapMound, () -> {});
+                    node(scrapMound, () -> {
+                        node(alloyBarracade, () -> {});
+                        node(insulatedWall, () -> {});
+                    });
                     node(fusionDome, () -> {});   
                 });
             });
