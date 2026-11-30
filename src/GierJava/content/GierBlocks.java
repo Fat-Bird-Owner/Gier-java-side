@@ -587,13 +587,15 @@ public class GierBlocks {
                 lifetime = 60f;
                 armorMultiplier = -25f;
                 
-                width *= 1.5f;
-                height *= 1.5f;
+                width = height = 0f;
 
                 damage = 15f;
                 splashDamage = 50f;
                 splashDamageRadius = 8f;
 
+                trailEffect = GierFx.monolithicFlame;
+                trailChance = 1f;
+                
             }};
                 
         }};
