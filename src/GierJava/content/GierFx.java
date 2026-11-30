@@ -30,12 +30,12 @@ public class GierFx {
 
     public static final Effect 
   
-    monolithicFlame = new Effect(50f, e -> {
+    monolithicFlame = new Effect(13f, e -> {
       
     color(GierPal.monolithFlame1, GierPal.monolithFlame2, e.fin());
 
     randLenVectors(e.id, 2, 11f, (x, y) -> {
-        Fill.circle(e.x + x, e.y + y, 0.2f + e.fslope() * 1.5f);
+        Fill.circle(e.x + x, e.y + y, 0.2f + e.fslope() * 7f);
     });
 
     color();
