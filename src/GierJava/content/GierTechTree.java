@@ -132,7 +132,9 @@ public class GierTechTree {
                 });
                 node(tension, () -> {
                     node(momentum, () -> {});
-                    node(kilton, () -> {});
+                    node(kilton, () -> {
+                        node(pulverize, () -> {});
+                    });
                 });
                 node(copperFort, () -> {
                     node(scrapMound, () -> {
