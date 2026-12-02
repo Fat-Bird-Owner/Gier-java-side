@@ -85,6 +85,7 @@ public class GierBlocks {
     kilton,
     siphon,
     pressure,
+    pulverize,
 
     // Distribution
     rail,
@@ -599,6 +600,183 @@ public class GierBlocks {
             }};
                 
         }};
+
+    pulverize = new ItemTurret("pulverize"){{
+        
+    requirements(Category.turret, with(
+        GierItems.lead, 375,
+        GierItems.graphite, 105,
+        GierItems.silicon, 75,
+        GierItems.titanium, 115,
+        GierItems.beryllium, 115
+    ));
+
+    size = 4;
+    range = 180f;
+    outlineRadius = 0;
+
+    shake = 2.5f;
+    shootSound = Sounds.payloadDrop1;
+    envEnabled = Env.any;
+
+    drawer = new DrawTurret("reinforced-");
+
+    recoil = 3.45f;
+    recoilTime = 22.5f;
+    reload = 12f;
+
+    consume(new ConsumeCoolant(0.33334f){{
+        allowGas = false;
+    }});
+
+    ammo(
+        GierItems.metaglass, new BasicBulletType(8f, 30f){{
+            frontColor = Color.white;
+            backColor = Color.white;
+            trailColor = Color.valueOf("ebeef5");
+
+            width = 12.5f;
+            height = 17.5f;
+            trailLength = 6;
+            knockback = 1.25f;
+
+            lifetime = 22f;
+            fragRandomSpread = 45f;
+
+            fragBullets = 3;
+            pierce = true;
+            pierceCap = 3;
+
+            fragBullet = new BasicBulletType(18f, 1f){{
+                frontColor = Color.white;
+                backColor = Color.white;
+                trailColor = Color.valueOf("ebeef5");
+
+                sprite = "gr-square";
+                spin = 3.5f;
+                drag = 0.044f;
+                lifetime = 90f;
+
+                sticky = true;
+                lightning = 4;
+                lightningColor = Color.valueOf("ebeef5");
+            }};
+        }},
+
+        GierItems.plastanium, new BasicBulletType(8f, 25f){{
+            frontColor = Color.valueOf("d8d97f");
+            backColor = Color.valueOf("d8d97f");
+            trailColor = Color.valueOf("fffac6");
+
+            width = 12.5f;
+            height = 17.5f;
+            trailLength = 6;
+            knockback = 1.25f;
+
+            lifetime = 22f;
+            hitEffect = Fx.plasticExplosion;
+
+            splashDamage = 25f;
+            splashDamageRadius = 23f;
+            status = StatusEffects.melting;
+
+            fragRandomSpread = 45f;
+            fragBullets = 3;
+            pierce = true;
+            pierceCap = 4;
+
+            fragBullet = new BasicBulletType(18f, 2.2f){{
+                frontColor = Color.valueOf("d8d97f");
+                backColor = Color.valueOf("d8d97f");
+                trailColor = Color.valueOf("fffac6");
+
+                sprite = "gr-triangle";
+                drag = 0.044f;
+                lifetime = 90f;
+                despawnEffect = Fx.none;
+
+                hitEffect = Fx.plasticExplosionFlak;
+                spin = 3.5f;
+
+                sticky = true;
+                lightning = 4;
+                lightningColor = Color.clear;
+            }};
+        }},
+
+        GierItems.oxide, new BasicBulletType(8f, 25f){{
+            frontColor = Color.valueOf("e4ffd6");
+            backColor = Color.valueOf("e4ffd6");
+            trailColor = Color.valueOf("e4ffd6");
+
+            width = 12.5f;
+            height = 17.5f;
+            trailLength = 6.25f;
+            knockback = 1.25f;
+
+            pierceCap = 2;
+            pierce = true;
+
+            lifetime = 33f;
+            hitEffect = Fx.smeltsmoke;
+            hitColor = Color.valueOf("e4ffd6");
+
+            splashDamage = 45f;
+            splashDamageRadius = 30f;
+            status = StatusEffects.corroded;
+        }},
+
+        GierItems.thorium, new BasicBulletType(8f, 35f){{
+            armorMultiplier = 0.4f;
+
+            frontColor = Color.valueOf("B58DA5FF");
+            backColor = Color.valueOf("B58DA5FF");
+            trailColor = Color.valueOf("B58DA5FF");
+
+            width = 12.5f;
+            height = 17.5f;
+            trailLength = 6.25f;
+            knockback = 0.45f;
+            impact = true;
+
+            lifetime = 33f;
+            rangeChange = 84f;
+
+            hitEffect = Fx.titanExplosionFrag;
+            hitColor = Color.valueOf("B58DA5FF");
+
+            status = StatusEffects.slow;
+            statusDuration = 45f;
+            reloadMultiplier = 0.85f;
+
+            fragBullets = 1;
+            fragBullet = new BasicBulletType(){{
+                damage = 0f;
+
+                splashDamage = 50f;
+                splashDamageRadius = 45f;
+                instantDisappear = true;
+                despawnHit = true;
+
+                status = StatusEffects.melting;
+                statusDuration = 180f;
+            }};
+        }}, 
+        
+        GierItems.cualbult, new DepletorBulletType(8f, 140f){{
+                lifetime = 33f;                
+                width = height = 0f;
+
+                damage = 3f;
+                splashDamage = 24f;
+                splashDamageRadius = 8f;
+
+                trailEffect = GierFx.monolithicFlame;
+                trailChance = 1f;
+                
+            }};
+    );
+}};
         
         // Distribution
 
