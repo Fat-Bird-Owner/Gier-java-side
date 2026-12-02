@@ -774,7 +774,7 @@ public class GierBlocks {
                 trailEffect = GierFx.monolithicFlame;
                 trailChance = 1f;
                 
-            }};
+            }}
     );
 }};
         
