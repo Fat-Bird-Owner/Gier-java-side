@@ -711,7 +711,7 @@ public class GierBlocks {
 
             width = 12.5f;
             height = 17.5f;
-            trailLength = 6.25f;
+            trailLength = 6;
             knockback = 1.25f;
 
             pierceCap = 2;
@@ -735,7 +735,7 @@ public class GierBlocks {
 
             width = 12.5f;
             height = 17.5f;
-            trailLength = 6.25f;
+            trailLength = 6f;
             knockback = 0.45f;
             impact = true;
 
