@@ -125,6 +125,8 @@ public class GierBlocks {
     insulatedWall,
     fusionDome,
     scrapMound,
+    titaniumBarracade,
+    denseBarracade,
 
     // Power
     transitNode,
@@ -763,16 +765,28 @@ public class GierBlocks {
             }};
         }}, 
         
-        GierItems.cualbult, new DepletorBulletType(8f, 140f){{
+        GierItems.surgeAlloy, new BasicBulletType(8f, 33f){{
                 lifetime = 33f;                
-                width = height = 0f;
-
                 damage = 3f;
-                splashDamage = 24f;
-                splashDamageRadius = 8f;
+            
+                shootEffect = Fx.shootBig;
+                    hitEffect = Fx.blastExplosion;
+                    trailParam = 0.5f;
+                    lightning = 2;
+                    lightningLength = 6;
+                    lightningColor = Pal.surge;
+                    
+                    lightningDamage = 12;
+                    despawnSound = Sounds.shockBullet;
+                    bulletInterval = 4f;
 
-                trailEffect = GierFx.monolithicFlame;
-                trailChance = 1f;
+                    intervalBullet = new LightningBulletType(){{
+                        damage = 5f;
+                        lightningLength = 3;
+                        lightningLengthRand = 4;
+                        lightningColor = Pal.surge;
+                        hitEffect = Fx.hitLancerLow;
+                    }};
                 
             }}
     );
@@ -1494,7 +1508,21 @@ public class GierBlocks {
             insulated = true;
             armor = 3f;
         }};
-            
+
+        titaniumBarracade = new Wall("titanium-barracade"){{
+            requirements(Category.defense, with(GierItems.titanium, 24, GierItems.scrap, 24));
+            size = 2;
+            health = 10800;
+            armor = 3f;
+        }};
+
+        denseBarracade = new Wall("dense-barracade"){{
+            requirements(Category.defense, with(GierItems.denseAlloy, 40, GierItems.scrap, 40));
+            size = 2;
+            health = 32400;
+            armor = 8f;
+        }};
+        
         fusionDome = new IntegrityShield("fusion-dome"){{
            requirements(Category.defense, with(
                 GierItems.lead, 750,
