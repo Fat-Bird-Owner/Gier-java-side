@@ -138,7 +138,10 @@ public class GierTechTree {
                 });
                 node(copperFort, () -> {
                     node(scrapMound, () -> {
-                        node(alloyBarracade, () -> {});
+                        node(alloyBarracade, () -> {
+                            node(titaniumBarracade, () -> {});
+                            node(denseBarracade, () -> {});                         
+                        });
                         node(insulatedWall, () -> {});
                     });
                     node(fusionDome, () -> {});   
