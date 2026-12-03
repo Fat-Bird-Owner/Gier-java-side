@@ -73,8 +73,8 @@ public class StatusProjector extends Block{
             found = false;
             
             Groups.unit.intersect(
-                x - (range * tilesize),
-                y - (range * tilesize),
+                x - (range * tilesize / 2),
+                y - (range * tilesize / 2),
                 range * tilesize,
                 range * tilesize,
                 unit -> {
